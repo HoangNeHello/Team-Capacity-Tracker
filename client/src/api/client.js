@@ -1,6 +1,5 @@
 // api/client.js: every fetch call in the app goes through this file.
 import ApiError from './ApiError.js';
-import * as mock from './mock.js';
 
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 export const TOKEN_KEY = 'tct.token';
@@ -70,9 +69,6 @@ const real = {
   getWorkload: (teamId) => request(`/api/teams/${teamId}/workload`),
 };
 
-// Mock switch: VITE_USE_MOCK=true uses the temporary fake API in mock.js.
-const api = import.meta.env.VITE_USE_MOCK === 'true' ? mock : real;
-
 export const {
   getHealth,
   signup,
@@ -89,4 +85,4 @@ export const {
   updateTask,
   deleteTask,
   getWorkload,
-} = api;
+} = real;
